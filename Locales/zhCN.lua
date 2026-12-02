@@ -3,7 +3,6 @@ local L = LibStub("AceLocale-3.0"):NewLocale("Spellwise", "zhCN")
 if not L then return end
 
 -- Core.lua
-L["Error, skipped (shown once): %s"] = "出错，已跳过（仅提示一次）：%s"
 L["Physical"] = "物理"
 L["Holy"] = "神圣"
 L["Fire"] = "火焰"

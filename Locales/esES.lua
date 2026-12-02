@@ -3,7 +3,6 @@ local L = LibStub("AceLocale-3.0"):NewLocale("Spellwise", "esES")
 if not L then return end
 
 -- Core.lua
-L["Error, skipped (shown once): %s"] = "Error omitido (se muestra una vez): %s"
 L["Physical"] = "Físico"
 L["Holy"] = "Sagrado"
 L["Fire"] = "Fuego"

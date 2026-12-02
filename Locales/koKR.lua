@@ -3,7 +3,6 @@ local L = LibStub("AceLocale-3.0"):NewLocale("Spellwise", "koKR")
 if not L then return end
 
 -- Core.lua
-L["Error, skipped (shown once): %s"] = "오류, 건너뜀 (한 번만 표시): %s"
 L["Physical"] = "물리"
 L["Holy"] = "신성"
 L["Fire"] = "화염"

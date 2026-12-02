@@ -88,19 +88,22 @@ ns.IsSecret = isSecret
 function addon:Print(...) print("|cff66ccff" .. ADDON_NAME .. "|r:", ...) end
 function ns.Print(...) addon:Print(...) end
 
--- say it once and carry on, a broken tooltip is worse than a missing line
-local errorReported = false
+-- a broken tooltip is worse than a missing line: carry on, and give BugSack each error once since bar tooltips
+-- redraw five times a second. the handler runs before the stack unwinds, so it still has it
+local reported = {}
 local function onError(err)
-    if not errorReported then
-        errorReported = true
-        addon:Print(format(L["Error, skipped (shown once): %s"], tostring(err)))
+    local message = tostring(err)
+    if not reported[message] then
+        reported[message] = true
+        geterrorhandler()(err)
     end
+    return err
 end
 
+-- a closure, 5.1's xpcall takes no arguments for fn
 function ns.Guard(fn, ...)
-    local ok, err = pcall(fn, ...)
-    if not ok then onError(err) end
-    return ok
+    local n, args = select("#", ...), {...}
+    return (xpcall(function() return fn(unpack(args, 1, n)) end, onError))
 end
 
 -- the client's separators. ruRU has none, so no grouping there

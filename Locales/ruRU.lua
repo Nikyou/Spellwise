@@ -3,7 +3,6 @@ local L = LibStub("AceLocale-3.0"):NewLocale("Spellwise", "ruRU")
 if not L then return end
 
 -- Core.lua
-L["Error, skipped (shown once): %s"] = "Ошибка пропущена (показывается один раз): %s"
 L["Physical"] = "Физический"
 L["Holy"] = "Свет"
 L["Fire"] = "Огонь"
