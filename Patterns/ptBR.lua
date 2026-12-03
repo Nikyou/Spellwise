@@ -29,7 +29,8 @@ ns.Patterns.ptBR = {
         "área cônica", "ao redor do lançador", "em cone", "à sua frente", "alvos adicionais", "entrarem na área",
         "em todas as direções", "todos em um raio", "criaturas em um raio",
     },
-    lasts = {"dura {d}", "por {d}"},
+    lasts = {"dura {d}", "por {d}", "dura {n}."},
+    repeats = {"instantaneamente e a cada {d} por {d}"},
     rules = {
         -- Hellfire burns the caster too, that's not damage the spell deals
         {"none", "ignore", {"{v} de dano{w} a si próprio", "{v} de dano{w} a si própria"}},
@@ -38,9 +39,8 @@ ns.Patterns.ptBR = {
         {"none", "ignore", "converte {v} pontos de vida"}, {"none", "ignore", "recuperará {v} pontos de vida"},
         {"absorb", "direct", "absorv{w} {v} de dano"}, {"dmg", "charges", "envolto por {n} {w}{x}causar {v} de dano"},
         {"dmg", "hit", {"ataca repetidamente{w} em um raio de {n} m, causando {v} de dano", "ataca repetidamente{x}{v} de dano"}},
-        -- Frozen Orb hits each enemy it passes once, Penance heals once
-        {"dmg", "direct", "o orbe causa {v} de dano"},
-        {"heal", "direct", "curando {v} pontos de vida de um aliado instantaneamente"},
+        -- Frozen Orb hits each enemy it passes once
+        {"dmg", "direct", "o orbe causa {v} de dano"}, {"heal", "direct", "curando {v} pontos de vida de um aliado"},
         {"drain", "tick", {"transfere {v} pontos de vida a cada {d}", "transfere {v} pontos de vida{w} a cada {d}"}},
         {"dmg", "tick", {"{v} de dano {s}a cada segundo por {d}", "{v} de dano {s}a cada segundo"}, interval = 1},
         {"dmg", "tick", {"{v} de dano {w}a cada {d}", "{v} de dano {w}em um raio de {n} m a cada {d}"}},

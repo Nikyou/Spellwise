@@ -36,7 +36,9 @@ ns.Patterns.enUS = {
         "group members", "raid members", "creatures within", "target area", "around the caster", "in a cone", "in front of",
         "additional targets", "enter the area", "their party", "to all within", "members of your raid",
     },
-    lasts = {"lasts {d}", "for {d}"},
+    lasts = {"lasts {d}", "for {d}", "lasts {n}."},
+    -- the amounts hit at once and again every tick (Penance)
+    repeats = {"instantly and every {d} for {d}"},
     rules = {
         -- Hellfire burns the caster too, that's not damage the spell deals
         {"none", "ignore", {"{v} {s}damage to himself", "{v} {s}damage to herself"}},

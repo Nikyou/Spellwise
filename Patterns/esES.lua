@@ -16,9 +16,9 @@ ns.Patterns.esES = {
     weapon = {
         "daño con arma", "daño de arma", "daño con ambas armas", "aumenta el daño cuerpo a cuerpo",
         "% de daño cuerpo a cuerpo", "inflige daño a distancia", "el daño a distancia.", "arma normal", "daño normal",
-        "arma de la mano derecha", "arma de mano principal", "arma de tu mano izquierda", "cada golpe inflige",
-        "cada golpe tiene", "cada golpe con el arma", "armas más lentas", "ataque siguiente", "siguiente ataque del",
-        "% de daño más", "% de daño y ",
+        "arma de la mano derecha", "arma de mano principal", "arma de tu mano izquierda", "arma de tu mano secundaria",
+        "cada golpe inflige", "cada golpe tiene", "cada golpe con el arma", "armas más lentas", "ataque siguiente",
+        "siguiente ataque del", "% de daño más", "% de daño y ",
     },
     -- "1 punto:", Point Blank has "1 p.:"
     comboRow = {"{n} punto", "{n} p.:"},
@@ -29,7 +29,8 @@ ns.Patterns.esES = {
         "miembros de su grupo", "y su grupo", "zona objetivo", "área objetivo", "área de efecto", "alrededor del taumaturgo",
         "en un cono", "delante de", "frente al", "objetivos adicionales", "en todas direcciones", "lo pisen", "de tu tótem",
     },
-    lasts = {"dura {d}", "durante {d}"},
+    lasts = {"dura {d}", "durante {d}", "dura {n}."},
+    repeats = {"de forma instantánea y cada {d} durante {d}"},
     rules = {
         -- Hellfire burns the caster too, that's not damage the spell deals
         {"none", "ignore", {"a sí mismo {v} p. de daño", "a sí misma {v} p. de daño"}},

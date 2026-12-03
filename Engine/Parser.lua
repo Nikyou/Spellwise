@@ -88,6 +88,10 @@ local function prepare(pack)
     for _, source in ipairs(pack.extraPerPoint or {}) do
         for _, variant in ipairs(compile(source, units)) do pack.compiledExtra[#pack.compiledExtra + 1] = variant end
     end
+    pack.compiledRepeats = {}
+    for _, source in ipairs(pack.repeats or {}) do
+        for _, variant in ipairs(compile(source, units)) do pack.compiledRepeats[#pack.compiledRepeats + 1] = variant end
+    end
     pack.prepared = true
 end
 
@@ -201,7 +205,8 @@ end
 local function lookupDuration(text, pack)
     for _, variant in ipairs(pack.compiledLasts) do
         local a, b, caps = match(text, {variant}, pack)
-        if a then return caps.duration[1], cut(text, a, b) end
+        -- "lasts {n}": a "${$d}" in the template gives seconds without the unit (Hurricane on build 71139)
+        if a then return caps.duration[1] or caps.number[1], cut(text, a, b) end
     end
     return nil, text
 end
@@ -337,7 +342,27 @@ function Parser.Parse(text, pack, harmful, helpful)
         r.weapon = true
         return r
     end
+    -- Penance: one bolt at once, then one a tick. languages name the tick and the duration in either order
+    local hits, lasts
+    for _, variant in ipairs(pack.compiledRepeats) do
+        local a, b, caps = match(text, {variant}, pack)
+        local first, second = caps and caps.duration[1], caps and caps.duration[2]
+        if first and second and first > 0 and second > 0 then
+            local every = math.min(first, second)
+            lasts = math.max(first, second)
+            hits = 1 + floor(lasts / every + 1e-6)
+            text = cut(text, a, b)
+            break
+        end
+    end
     readRules(r, text, pack, harmful, helpful)
+    if hits then
+        for _, side in ipairs({r.dmg, r.heal}) do
+            if side.direct > 0 and side.periodic == 0 then
+                side.periodic, side.duration, side.direct = side.direct * hits, lasts, 0
+            end
+        end
+    end
     -- Shadow Cleave names the school away from the amount
     if not r.dmg.school and Parser.HasDamage(r) then r.dmg.school = findSchool(text, pack) end
     return r

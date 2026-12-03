@@ -1,3 +1,8 @@
+#### 1.4.3
+
+##### Fixed
+* Penance counts all three bolts of its channel, not only the first.
+* Hurricane counts its whole channel again in every language: the latest game update dropped "sec" from its duration.
 #### 1.4.2
 * What's Training: hunter and warlock pet spells in its lists, like the tomes, now count as your pet's. They use your pet's crit and mana or focus, and the settings in the Pets and finishers tab.
 * What's Training: holding Shift shows the details above its prices instead of below them, and letting go brings the hint back.

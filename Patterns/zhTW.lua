@@ -31,7 +31,8 @@ ns.Patterns.zhTW = {
         "名隊友", "額外的敵人", "與其隊伍", "同隊隊員", "所有被", "個敵人因恐懼而逃跑",
         "穿過的敵人",
     },
-    lasts = {"持續{d}", "在{d}內"},
+    lasts = {"持續{d}", "在{d}內", "持續{n}."},
+    repeats = {"每{d}重複一次,持續{d}"},
     rules = {
         -- Hellfire burns the caster too, that's not damage the spell deals
         {"none", "ignore", "自身造成{v}點{s}傷害"}, {"none", "ignore", "每燃燒一點法力會造成{v}點{s}傷害"},

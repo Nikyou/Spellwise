@@ -31,7 +31,8 @@ ns.Patterns.deDE = {
         "um den zaubernden herum", "kegelförmig", "den bereich betreten", "feinde in einem umkreis", "feinden in einem umkreis",
         "feinden im umkreis", "gegnern im umkreis", "dämonen im umkreis", "kreaturen in einem umkreis", "kreaturen im umkreis",
     },
-    lasts = {"hält {d} lang an", "{d} lang"},
+    lasts = {"hält {d} lang an", "{d} lang", "hält {n} lang an"},
+    repeats = {"sofort sowie {d} lang alle {d}"},
     rules = {
         -- Hellfire burns the caster too, that's not damage the spell deals
         {"none", "ignore", {"ihm selbst {v} punkt(e) {s}schaden", "ihr selbst {v} punkt(e) {s}schaden"}},

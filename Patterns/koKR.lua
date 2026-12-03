@@ -31,7 +31,8 @@ ns.Patterns.koKR = {
         "미터 내에 있는 파티원", "명의 파티원", "사냥꾼의 파티원", "플레이어의 파티원",
         "주위 파티원", "파티원들이", "명이 필요", "파티원의 체력",
     },
-    lasts = {"{d} 동안", "{d}에 걸쳐"},
+    lasts = {"{d} 동안", "{d}에 걸쳐", "{n} 동안 지속"},
+    repeats = {"즉시, 그리고 {d} 동안 {d}마다", "추가로 {d} 동안 {d}마다"},
     rules = {
         {"none", "ignore", "마나 당 {v}의 {s}피해"},
         -- a healthstone isn't a heal of the spell. Dark Sacrifice spends health, Blessing of Sacrifice
@@ -45,11 +46,8 @@ ns.Patterns.koKR = {
         }, {"absorb", "direct", "{v}의 {s}피해를 흡수"}, {"dmg", "charges", "{n}개의 번개 구슬{x}{v}의 {s}피해"},
         {"dmg", "hit", "지속적으로 {w}{n}미터 {w}{v}의 {s}피해"},
         {"drain", "tick", "{d}마다 {v}의 생명력을 흡수"},
-        -- Penance hits at once and then ticks, Frozen Orb only hits what it passes through
-        {
-            "dmg", "direct",
-            {"즉시, 그리고 {d} 동안 {d}마다 {v}의 {s}피해", "{d}마다 통과하는 {w}{v}의 {s}피해"},
-        }, -- Hellfire burns the caster too, the tick is what the enemies take
+        {"dmg", "direct", "{d}마다 통과하는 {w}{v}의 {s}피해"}, -- Frozen Orb only hits what it passes through
+        -- Hellfire burns the caster too, the tick is what the enemies take
         {"dmg", "tick", "{d}마다 시전자에게 {n}의 {s}피해를 입히고 {w}{v}의 {s}피해"},
         {"dmg", "tick", "매초마다 각각 {v}의 {s}피해", interval = 1},
         {"dmg", "tick", {"{d}마다 {w}{v}의 {s}피해", "{d}마다 {n}미터 {w}{v}의 {s}피해"}},

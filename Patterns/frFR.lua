@@ -36,7 +36,8 @@ ns.Patterns.frFR = {
         "adversaires à moins de", "adverses à moins de", "se trouvant à moins de", "se trouvent à moins de",
         "adversaires à portée", "à tous les autres", "pris dans l’explosion", "qu’il traverse",
     },
-    lasts = {"dure {d}", "pendant {d}", "il reste {d}"},
+    lasts = {"dure {d}", "pendant {d}", "il reste {d}", "dure {n}."},
+    repeats = {"instantanément et toutes les {d} pendant {d}"},
     rules = {
         -- Hellfire burns the caster too, that's not damage the spell deals
         {"none", "ignore", "il subit {v} points de dégâts"}, {"none", "ignore", "{v} point de dégâts{w} par point de mana"},

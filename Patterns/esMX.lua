@@ -30,7 +30,8 @@ ns.Patterns.esMX = {
         "entren en la zona", "todos los objetivos en un radio", "criaturas en un radio", "miembros de tu banda",
         "miembros más del grupo",
     },
-    lasts = {"dura {d}", "durante {d}"},
+    lasts = {"dura {d}", "durante {d}", "dura {n}."},
+    repeats = {"de forma instantánea y cada {d} durante {d}"},
     rules = {
         -- Hellfire burns the caster too, that's not damage the spell deals
         {"none", "ignore", {"a sí mismo {v} p. de daño", "a sí misma {v} p. de daño", "se autoinflige {v} p. de daño"}},

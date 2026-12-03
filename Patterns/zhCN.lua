@@ -28,7 +28,8 @@ ns.Patterns.zhCN = {
         "范围内的敌人", "范围内的最多", "码内的最多", "码内的敌人", "额外的敌人", "额外目标",
         "个敌人因恐惧而逃跑",
     },
-    lasts = {"持续{d}", "在{d}内"},
+    lasts = {"持续{d}", "在{d}内", "持续{n}."},
+    repeats = {"并在接下来的{d}内每{d}重复一次效果"},
     rules = {
         -- Hellfire burns the caster too, that's not damage the spell deals
         {"none", "ignore", "自身造成{v}点{s}伤害"},
