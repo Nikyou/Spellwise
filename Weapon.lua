@@ -168,6 +168,23 @@ local function textBonus(spellID, desc, expected, percent)
     if cached then return cached[1], cached[2], cached[3] end
 end
 
+-- the percent as the text words it, in the same cache
+local function textPercent(spellID, desc, expected, bonus)
+    if not desc then return nil end
+    local key = spellID .. "\0%" .. expected .. "\0" .. bonus .. "\0" .. desc
+    local cached = bonuses[key]
+    if cached == nil then
+        local pack, fallback = ns.PatternPack()
+        cached = Parser.WeaponPercent(desc, pack or fallback, expected, bonus) or false
+        if bonusCount >= 400 then
+            wipe(bonuses)
+            bonusCount = 0
+        end
+        bonuses[key], bonusCount = cached, bonusCount + 1
+    end
+    return cached or nil
+end
+
 local function levelBonus(entry)
     local bonus, scaling = entry[3], entry.level
     if not scaling then return bonus end
@@ -436,8 +453,10 @@ function Weapon.Strike(spellID, entry, desc, parsed, critFor)
     local weapons = strikeWeapons(all, hand)
     if #weapons == 0 or weapons[1].wand then return nil end
     if entry.dagger and all.mh.dagger then percent = entry.dagger end
-    local expected = (levelBonus(entry) + spellPower(entry)) * percent / 100
-    local bonus = textBonus(spellID, desc, expected, entry[4]) or expected
+    local base = levelBonus(entry) + spellPower(entry)
+    percent = textPercent(spellID, desc, percent, base) or percent
+    local expected = base * percent / 100
+    local bonus = textBonus(spellID, desc, expected, percent) or expected
     local total, strike = Metrics.WeaponStrike(weapons, hand == "ranged" and all.rap or all.ap, normalized, percent, bonus)
     if entry.extra then
         strike.extra = {

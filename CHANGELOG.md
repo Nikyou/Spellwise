@@ -1,3 +1,8 @@
+#### 1.4.4
+
+##### Fixed
+* Weapon abilities use the weapon damage percent their tooltip shows, so gear and talents that raise it count, like a weapon that makes Stormstrike hit for 110%.
+
 #### 1.4.3
 
 ##### Fixed

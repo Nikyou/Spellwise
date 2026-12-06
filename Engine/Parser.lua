@@ -398,6 +398,24 @@ function Parser.WeaponBonus(text, pack, expected, percent)
     return best, tonumber(low) or best, tonumber(high) or best
 end
 
+-- the weapon percent as the text has it, gear and talents raise it there (Stormstrike "110% weapon damage").
+-- the one closest to the tables', 0.8x to 2x of it, so other percents don't count. nor does the bonus unless it's
+-- the percent too: ruRU Claw words its bonus "161%", Backstab has 150 and 150
+function Parser.WeaponPercent(text, pack, expected, bonus)
+    if not pack or type(text) ~= "string" or not expected or expected <= 0 then return nil end
+    text = Parser.Normalize(text, pack)
+    bonus = bonus or 0
+    local best, bestGap
+    for raw in text:gmatch("([%d%.]+) ?%%") do
+        local value = tonumber(raw)
+        if value and value ~= expected and bonus > 0
+          and (math.abs(value - bonus) < 1 or math.abs(value - bonus * expected / 100) < 1) then value = nil end
+        local gap = value and value >= expected * 0.8 and value <= expected * 2 and math.abs(value - expected)
+        if gap and (not bestGap or gap < bestGap) then best, bestGap = value, gap end
+    end
+    return best
+end
+
 -- the row for a number of combo points, or the closest one below it
 function Parser.ComboRow(r, points) for n = points, 1, -1 do if r.combo[n] then return r.combo[n], n end end end
 
