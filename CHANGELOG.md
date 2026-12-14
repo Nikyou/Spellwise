@@ -1,3 +1,8 @@
+#### 1.4.5
+
+##### Fixed
+* Hemorrhage with a dagger and Mutilate against poisoned targets match the latest update.
+
 #### 1.4.4
 
 ##### Fixed
