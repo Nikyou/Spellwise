@@ -119,17 +119,17 @@ ns.WeaponData = {
     [11281] = {"mh", true, 140, 150}, -- Backstab
     [25300] = {"mh", true, 150, 150}, -- Backstab
     [14278] = {"mh", true, 0, 125, dagger = 180}, -- Ghostly Strike
-    [16511] = {"mh", true, 0, 100, dagger = 145}, -- Hemorrhage
+    [16511] = {"mh", true, 0, 145, dagger = 210}, -- Hemorrhage
     [424919] = {"oh", true, 0, 100}, -- Main Gauche
-    [399956] = {"both", true, 44, 90, extra = {"poisoned", 20}}, -- Mutilate
-    [399960] = {"mh", true, 44, 90}, -- Mutilate
-    [399961] = {"oh", true, 44, 90}, -- Mutilate
-    [1241582] = {"both", true, 63, 90, extra = {"poisoned", 20}}, -- Mutilate
-    [1241584] = {"both", true, 88, 90, extra = {"poisoned", 20}}, -- Mutilate
-    [1241585] = {"mh", true, 63, 90}, -- Mutilate
-    [1241586] = {"mh", true, 88, 90}, -- Mutilate
-    [1241588] = {"oh", true, 63, 90}, -- Mutilate
-    [1241590] = {"oh", true, 88, 90}, -- Mutilate
+    [399956] = {"both", true, 44, 100, extra = {"poisoned", 50}}, -- Mutilate
+    [399960] = {"mh", true, 44, 100}, -- Mutilate
+    [399961] = {"oh", true, 44, 100}, -- Mutilate
+    [1241582] = {"both", true, 63, 100, extra = {"poisoned", 50}}, -- Mutilate
+    [1241584] = {"both", true, 88, 100, extra = {"poisoned", 50}}, -- Mutilate
+    [1241585] = {"mh", true, 63, 100}, -- Mutilate
+    [1241586] = {"mh", true, 88, 100}, -- Mutilate
+    [1241588] = {"oh", true, 63, 100}, -- Mutilate
+    [1241590] = {"oh", true, 88, 100}, -- Mutilate
     [425013] = {"oh", true, 0, 100}, -- Poisoned Knife
     [398196] = {"ranged", true, 0, 100}, -- Quick Draw
     [14251] = {"mh", false, 0, 150}, -- Riposte
