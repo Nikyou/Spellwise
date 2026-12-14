@@ -400,20 +400,26 @@ end
 
 -- the weapon percent as the text has it, gear and talents raise it there (Stormstrike "110% weapon damage").
 -- the one closest to the tables', 0.8x to 2x of it, so other percents don't count. nor does the bonus unless it's
--- the percent too: ruRU Claw words its bonus "161%", Backstab has 150 and 150
+-- the percent too: ruRU Claw words its bonus "161%", Backstab has 150 and 150.
+-- then the percents after it: every language words the dagger's and the extra's right after (Hemorrhage, Mutilate)
 function Parser.WeaponPercent(text, pack, expected, bonus)
     if not pack or type(text) ~= "string" or not expected or expected <= 0 then return nil end
     text = Parser.Normalize(text, pack)
     bonus = bonus or 0
-    local best, bestGap
+    local best, bestGap, bestAt
+    local all = {}
     for raw in text:gmatch("([%d%.]+) ?%%") do
         local value = tonumber(raw)
         if value and value ~= expected and bonus > 0
           and (math.abs(value - bonus) < 1 or math.abs(value - bonus * expected / 100) < 1) then value = nil end
+        if value then all[#all + 1] = value end
         local gap = value and value >= expected * 0.8 and value <= expected * 2 and math.abs(value - expected)
-        if gap and (not bestGap or gap < bestGap) then best, bestGap = value, gap end
+        if gap and (not bestGap or gap < bestGap) then best, bestGap, bestAt = value, gap, #all end
     end
-    return best
+    if not best then return nil end
+    local after = {}
+    for i = bestAt + 1, #all do after[#after + 1] = all[i] end
+    return best, after
 end
 
 -- the row for a number of combo points, or the closest one below it

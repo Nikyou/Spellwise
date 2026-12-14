@@ -168,21 +168,22 @@ local function textBonus(spellID, desc, expected, percent)
     if cached then return cached[1], cached[2], cached[3] end
 end
 
--- the percent as the text words it, in the same cache
+-- the percent as the text words it and the ones after it, in the same cache
 local function textPercent(spellID, desc, expected, bonus)
     if not desc then return nil end
     local key = spellID .. "\0%" .. expected .. "\0" .. bonus .. "\0" .. desc
     local cached = bonuses[key]
     if cached == nil then
         local pack, fallback = ns.PatternPack()
-        cached = Parser.WeaponPercent(desc, pack or fallback, expected, bonus) or false
+        local percent, after = Parser.WeaponPercent(desc, pack or fallback, expected, bonus)
+        cached = percent and {percent, after} or false
         if bonusCount >= 400 then
             wipe(bonuses)
             bonusCount = 0
         end
         bonuses[key], bonusCount = cached, bonusCount + 1
     end
-    return cached or nil
+    if cached then return cached[1], cached[2] end
 end
 
 local function levelBonus(entry)
@@ -449,19 +450,25 @@ function Weapon.Strike(spellID, entry, desc, parsed, critFor)
     local _, class = UnitClass("player")
     -- Claw and Shred need a paw, a staff's numbers would be nonsense
     if text(class) == "DRUID" and not feral() then return nil end
-    local hand, normalized, percent = entry[1], entry[2], entry[4]
+    local hand, normalized = entry[1], entry[2]
     local weapons = strikeWeapons(all, hand)
     if #weapons == 0 or weapons[1].wand then return nil end
-    if entry.dagger and all.mh.dagger then percent = entry.dagger end
     local base = levelBonus(entry) + spellPower(entry)
-    percent = textPercent(spellID, desc, percent, base) or percent
+    local found, after = textPercent(spellID, desc, entry[4], base)
+    local percent, extra, n = found or entry[4], entry.extra and entry.extra[2], 1
+    if entry.dagger then
+        if all.mh.dagger then percent = after and after[1] or entry.dagger end
+        n = 2
+    end
+    if extra and after and after[n] then
+        -- Spearing Strike words its extra as its percent once more: "an additional 75% weapon damage"
+        extra = entry.extra[1] == "giants" and after[n] / found * 100 or after[n]
+    end
     local expected = base * percent / 100
     local bonus = textBonus(spellID, desc, expected, percent) or expected
     local total, strike = Metrics.WeaponStrike(weapons, hand == "ranged" and all.rap or all.ap, normalized, percent, bonus)
-    if entry.extra then
-        strike.extra = {
-            entry.extra[1], entry.extra[2], entry.extra[1] == "flametongue" and (Spells.Name(8024) or "Flametongue Weapon"),
-        }
+    if extra then
+        strike.extra = {entry.extra[1], extra, entry.extra[1] == "flametongue" and (Spells.Name(8024) or "Flametongue Weapon")}
     end
     strike.applied = appliedOn(weapons, true, critFor)
     local dmg = {
