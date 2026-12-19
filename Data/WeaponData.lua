@@ -27,10 +27,10 @@ ns.WeaponData = {
     [11566] = {"mh", false, 111, 100, swing = true}, -- Heroic Strike
     [11567] = {"mh", false, 138, 100, swing = true}, -- Heroic Strike
     [25286] = {"mh", false, 157, 100, swing = true}, -- Heroic Strike
-    [12294] = {"mh", true, 85, 100}, -- Mortal Strike
-    [21551] = {"mh", true, 110, 100}, -- Mortal Strike
-    [21552] = {"mh", true, 135, 100}, -- Mortal Strike
-    [21553] = {"mh", true, 160, 100}, -- Mortal Strike
+    [12294] = {"mh", true, 85, 150}, -- Mortal Strike
+    [21551] = {"mh", true, 110, 150}, -- Mortal Strike
+    [21552] = {"mh", true, 135, 150}, -- Mortal Strike
+    [21553] = {"mh", true, 160, 150}, -- Mortal Strike
     [7384] = {"mh", true, 5, 100}, -- Overpower
     [7887] = {"mh", true, 15, 100}, -- Overpower
     [11584] = {"mh", true, 25, 100}, -- Overpower
