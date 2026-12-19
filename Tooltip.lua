@@ -200,6 +200,9 @@ function Tooltip.Build(spellID, unit, out, petLines)
     wipe(out)
     local rule = ns.Rules.Get(spellID)
     if rule and rule.hide then return out end
+    -- talents and procs: Divine Aegis's "shields up to 1,200 damage" is a cap, not a hit
+    local passive = C_Spell.IsSpellPassive and C_Spell.IsSpellPassive(spellID)
+    if passive and not ns.IsSecret(passive) then return out end
 
     local desc, secret
     if unit == "pet" and petLines then desc = petDescription(spellID, petLines, Spells.Flags(spellID)) end
